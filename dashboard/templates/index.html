@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Network Threat Radar Dashboard</title>
+</head>
+<body>
+    <h1>Recent Detected Threats</h1>
+    {% if threats %}
+    <table border="1" cellpadding="5" cellspacing="0">
+        <thead>
+            <tr>
+                <th>Timestamp</th>
+                <th>Source IP</th>
+                <th>Threat Type</th>
+                <th>Severity</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for threat in threats %}
+            <tr>
+                <td>{{ threat.timestamp }}</td>
+                <td>{{ threat.src_ip }}</td>
+                <td>{{ threat.threat_type }}</td>
+                <td>{{ threat.severity }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No threats detected yet.</p>
+    {% endif %}
+</body>
+</html>

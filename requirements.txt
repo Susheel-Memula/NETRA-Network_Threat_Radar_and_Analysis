@@ -1,0 +1,7 @@
+
+scapy
+flask
+pandas
+plotly
+requests
+geoip2
